@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Built with Claude Code</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2e;
+      --accent: #a78bfa;
+      --accent2: #60a5fa;
+      --accent3: #34d399;
+      --text: #e2e8f0;
+      --muted: #64748b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(10,10,15,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.1rem; font-weight: 700; letter-spacing: -.5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(167,139,250,.15) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(96,165,250,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.3);
+      color: var(--accent); padding: .35rem .9rem; border-radius: 999px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .05em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+      animation: fadeUp .6s ease both;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -.03em;
+      max-width: 800px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted); font-size: 1.15rem; max-width: 540px;
+      margin: 1.25rem auto 2.5rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .cta-group {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn {
+      padding: .75rem 1.75rem; border-radius: 8px; font-size: .95rem;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; border: none;
+      box-shadow: 0 4px 20px rgba(167,139,250,.3);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 30px rgba(167,139,250,.4); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Stats ── */
+    .stats {
+      display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;
+      margin-top: 4rem;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2rem; font-weight: 800; letter-spacing: -.03em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { color: var(--muted); font-size: .85rem; margin-top: .25rem; }
+
+    /* ── Section base ── */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      color: var(--accent); font-size: .8rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: .75rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800;
+      letter-spacing: -.02em; margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); max-width: 500px; font-size: 1rem; }
+
+    /* ── Features ── */
+    #features { padding-top: 2rem; }
+    .features-grid {
+      display: grid; gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      margin-top: 3rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(167,139,250,.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .card:hover {
+      border-color: rgba(167,139,250,.4);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+    }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+    .card p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+
+    .icon-purple { background: rgba(167,139,250,.12); }
+    .icon-blue   { background: rgba(96,165,250,.12); }
+    .icon-green  { background: rgba(52,211,153,.12); }
+    .icon-orange { background: rgba(251,146,60,.12); }
+    .icon-pink   { background: rgba(244,114,182,.12); }
+    .icon-cyan   { background: rgba(34,211,238,.12); }
+
+    /* ── Code demo ── */
+    .demo-section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; margin-top: 3rem;
+    }
+    .demo-header {
+      display: flex; align-items: center; gap: .75rem;
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.02);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-red   { background: #ff5f57; }
+    .dot-yellow{ background: #febc2e; }
+    .dot-green { background: #28c840; }
+    .demo-title { color: var(--muted); font-size: .85rem; margin-left: .5rem; }
+
+    .demo-body { padding: 1.5rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .88rem; line-height: 1.8; }
+    .demo-body .prompt { color: var(--accent); }
+    .demo-body .cmd    { color: var(--text); }
+    .demo-body .output { color: var(--accent3); }
+    .demo-body .file   { color: var(--accent2); }
+    .demo-body .comment{ color: var(--muted); }
+    .cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--accent); vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    /* ── Timeline / How it works ── */
+    .timeline { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+    .tl-item {
+      display: flex; gap: 1.5rem; padding-bottom: 2.5rem;
+      position: relative;
+    }
+    .tl-item:not(:last-child)::after {
+      content: '';
+      position: absolute; left: 19px; top: 44px; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .tl-num {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: .85rem; z-index: 1;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+    .tl-content h4 { font-weight: 700; margin-bottom: .35rem; }
+    .tl-content p  { color: var(--muted); font-size: .9rem; }
+
+    /* ── CTA banner ── */
+    .cta-banner {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 3.5rem 2rem; text-align: center;
+      position: relative; overflow: hidden; margin-top: 2rem;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(167,139,250,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-banner h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: .75rem; }
+    .cta-banner p  { color: var(--muted); margin-bottom: 2rem; max-width: 480px; margin-inline: auto; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted); font-size: .85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .stats { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="logo">Claude Code</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+      <a href="#how">How it works</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="badge">✦ Built entirely by Claude Code</div>
+    <h1>Code faster with<br /><span>AI that understands</span><br />your codebase</h1>
+    <p class="hero-sub">Claude Code lives in your terminal. It reads files, writes code, runs tests, and ships features — all from a single conversation.</p>
+    <div class="cta-group">
+      <a class="btn btn-primary" href="#">Get Started Free</a>
+      <a class="btn btn-secondary" href="#demo">See it in action</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">10×</div><div class="stat-label">Faster iteration</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Reads your codebase</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-label">Command to start</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Context switching</div></div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="reveal">
+      <div class="section-label">Capabilities</div>
+      <div class="section-title">Everything you need to ship</div>
+      <p class="section-sub">Claude Code handles the full dev loop — from reading and editing files to running tests and committing changes.</p>
+    </div>
+    <div class="features-grid reveal">
+      <div class="card">
+        <div class="card-icon icon-purple">🔍</div>
+        <h3>Deep codebase understanding</h3>
+        <p>Reads your entire project — files, imports, tests, configs — before suggesting a single change.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">✏️</div>
+        <h3>Precise file editing</h3>
+        <p>Makes surgical edits using the exact same diff tooling you review in PRs. No full rewrites.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-green">⚡</div>
+        <h3>Runs commands for you</h3>
+        <p>Executes tests, builds, linters, and shell scripts — then reads the output to fix errors automatically.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-orange">🌿</div>
+        <h3>Git-native workflow</h3>
+        <p>Creates branches, stages files, writes commit messages, and opens PRs without leaving the chat.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-pink">🧠</div>
+        <h3>Persistent memory</h3>
+        <p>Remembers your preferences, project context, and past decisions across every conversation.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-cyan">🔌</div>
+        <h3>MCP & tool extensible</h3>
+        <p>Connect external tools, databases, and APIs via the Model Context Protocol to expand Claude's reach.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code demo -->
+  <section id="demo">
+    <div class="reveal">
+      <div class="section-label">Live demo</div>
+      <div class="section-title">Watch Claude Code work</div>
+      <p class="section-sub">A real session — Claude reads the repo, plans the fix, edits files, and verifies with tests.</p>
+    </div>
+    <div class="demo-section reveal">
+      <div class="demo-header">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yellow"></div>
+        <div class="dot dot-green"></div>
+        <span class="demo-title">terminal — claude</span>
+      </div>
+      <div class="demo-body">
+        <div><span class="prompt">$</span> <span class="cmd">claude</span></div>
+        <div>&nbsp;</div>
+        <div><span class="prompt">You:</span> <span class="cmd">The /api/users endpoint returns 500 on pagination. Fix it and add a test.</span></div>
+        <div>&nbsp;</div>
+        <div><span class="prompt">Claude:</span> <span class="output">Reading src/routes/users.js...</span></div>
+        <div><span class="output">Reading src/db/queries.js...</span></div>
+        <div><span class="output">Reading tests/api/users.test.js...</span></div>
+        <div>&nbsp;</div>
+        <div><span class="comment">// Found the bug: offset calculation overflows on page > 100</span></div>
+        <div>&nbsp;</div>
+        <div><span class="output">Editing </span><span class="file">src/db/queries.js</span><span class="output"> line 47...</span></div>
+        <div><span class="comment">  - const offset = page * limit;</span></div>
+        <div><span class="comment">  + const offset = Math.max(0, (page - 1) * limit);</span></div>
+        <div>&nbsp;</div>
+        <div><span class="output">Writing test: </span><span class="file">tests/api/users.test.js</span></div>
+        <div>&nbsp;</div>
+        <div><span class="prompt">$</span> <span class="cmd">npm test</span></div>
+        <div><span class="accent3" style="color:var(--accent3)">✓ GET /api/users - pagination page 1 (12ms)</span></div>
+        <div><span class="accent3" style="color:var(--accent3)">✓ GET /api/users - pagination page 50 (9ms)</span></div>
+        <div><span class="accent3" style="color:var(--accent3)">✓ GET /api/users - pagination page 101 (11ms) ← new</span></div>
+        <div>&nbsp;</div>
+        <div><span class="output">All tests pass. </span><span class="comment">Ready to commit?</span><span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="reveal">
+      <div class="section-label">How it works</div>
+      <div class="section-title">From prompt to production</div>
+      <p class="section-sub">Claude Code follows a deliberate loop — understand first, act second, verify always.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-num">1</div>
+        <div class="tl-content">
+          <h4>You describe the task</h4>
+          <p>In plain English. No special syntax, no prompt engineering required.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">2</div>
+        <div class="tl-content">
+          <h4>Claude explores the codebase</h4>
+          <p>It searches files, reads relevant code, and builds a precise mental model before touching anything.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">3</div>
+        <div class="tl-content">
+          <h4>Claude makes targeted changes</h4>
+          <p>Edits only what's necessary. Every change is visible in your terminal before it's applied.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">4</div>
+        <div class="tl-content">
+          <h4>Claude verifies with tests</h4>
+          <p>Runs your test suite, reads failures, and iterates until everything is green.</p>
+        </div>
+      </div>
+      <div class="tl-item" style="padding-bottom:0">
+        <div class="tl-num">5</div>
+        <div class="tl-content">
+          <h4>You review and ship</h4>
+          <p>Claude stages the diff, writes the commit message, and opens the PR. You approve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="padding-top:0">
+    <div class="cta-banner reveal">
+      <h2>Start building <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">right now</span></h2>
+      <p>One command. No configuration. Claude Code works on any codebase from day one.</p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="#">npm install -g @anthropic-ai/claude-code</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Built by <a href="#">Claude Code</a> · Powered by <a href="#">Anthropic</a> · Made in one conversation</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Animate stat numbers counting up
+    function animateCount(el, target, suffix = '') {
+      let current = 0;
+      const step = target / 40;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.round(current) + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 25);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          statsObserver.unobserve(e.target);
+          const nums = e.target.querySelectorAll('.stat-num');
+          const data = [10, 100, 1, 0];
+          const suffix = ['×', '%', '', ''];
+          nums.forEach((n, i) => animateCount(n, data[i], suffix[i]));
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const statsEl = document.querySelector('.stats');
+    if (statsEl) statsObserver.observe(statsEl);
+  </script>
+</body>
+</html>
